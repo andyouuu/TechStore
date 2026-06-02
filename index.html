@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechStore — Магазин электроники</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Tech<span>Store</span></a>
+      <nav class="nav">
+        <a href="cart.html" class="cart-btn nav__link" aria-label="Корзина">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 6h15l-1.5 9h-12z"/>
+            <circle cx="9" cy="20" r="1.5"/>
+            <circle cx="18" cy="20" r="1.5"/>
+            <path d="M6 6L5 3H2"/>
+          </svg>
+          <span class="cart-badge" data-count="0">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="banner">
+      <div class="banner__inner">
+        <div class="banner__content">
+          <h1 class="banner__title">Технологии,<br>которые вдохновляют</h1>
+          <p class="banner__subtitle">MacBook, iPhone, AirPods и другая техника — в одном месте</p>
+          <a href="#catalog" class="btn btn--primary btn--lg banner__cta">Смотреть каталог</a>
+        </div>
+        <div class="banner__visual">
+          <img class="banner__hero" src="images/banner-hero.jpg" alt="MacBook и iPhone в единой композиции">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="container">
+        <h2 class="section__title">Каталог</h2>
+
+        <div class="catalog-toolbar">
+          <div class="catalog-search">
+            <svg class="catalog-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20l-3-3"/>
+            </svg>
+            <input type="search" id="catalog-search" class="catalog-search__input" placeholder="Поиск по названию..." autocomplete="off">
+          </div>
+          <div class="catalog-filters">
+            <select id="catalog-category" class="catalog-select" aria-label="Категория">
+              <option value="all">Все товары</option>
+              <option value="smartphones">Смартфоны</option>
+              <option value="laptops">Ноутбуки</option>
+              <option value="tablets">Планшеты</option>
+              <option value="headphones">Наушники</option>
+              <option value="watches">Умные часы</option>
+            </select>
+            <select id="catalog-sort" class="catalog-select" aria-label="Сортировка">
+              <option value="default">По умолчанию</option>
+              <option value="price-asc">Цена по возрастанию</option>
+              <option value="price-desc">Цена по убыванию</option>
+              <option value="name">По названию</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="loading" class="loading">
+          <div class="loading__spinner"></div>
+          <p>Загрузка товаров...</p>
+        </div>
+        <div id="error" class="error-message" style="display:none"></div>
+        <div id="catalog-empty" class="catalog-empty" style="display:none">
+          <p>Товары не найдены. Попробуйте изменить запрос или фильтр.</p>
+        </div>
+        <div id="products-grid" class="products-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--muted" id="reviews">
+      <div class="container">
+        <h2 class="section__title">Отзывы покупателей</h2>
+        <p class="section__subtitle">Что говорят наши клиенты о покупках в TechStore</p>
+        <div id="reviews-grid" class="reviews-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="info">
+      <div class="container">
+        <div class="info-grid">
+          <article class="info-card">
+            <div class="info-card__icon">🛡</div>
+            <h3 class="info-card__title">Официальная гарантия</h3>
+            <ul class="info-card__list">
+              <li>На всю технику — официальная гарантия производителя</li>
+              <li>Смартфоны и планшеты — 12 месяцев</li>
+              <li>Ноутбуки и наушники — 12 месяцев</li>
+              <li>Умные часы — 12 месяцев</li>
+              <li>Обращение: чек + гарантийный талон → сервисный центр или через поддержку TechStore</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card__icon">🚚</div>
+            <h3 class="info-card__title">Доставка по России</h3>
+            <ul class="info-card__list">
+              <li>Доставляем во все регионы России</li>
+              <li>Москва и Санкт-Петербург — 1–3 рабочих дня</li>
+              <li>Другие города — 3–7 рабочих дней</li>
+              <li>Бесплатно при заказе от 50 000 ₽, иначе — от 490 ₽</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card__icon">↩</div>
+            <h3 class="info-card__title">Возврат и обмен</h3>
+            <ul class="info-card__list">
+              <li>Возврат в течение 14 дней с момента получения</li>
+              <li>Товар не использовался, сохранена упаковка и комплектация</li>
+              <li>Обмен на аналогичный товар — в течение 14 дней</li>
+              <li>Возврат средств — на карту в течение 5–10 рабочих дней</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 TechStore. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/product-images.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/reviews.js"></script>
+</body>
+</html>

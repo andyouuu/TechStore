@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Товар — TechStore</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Tech<span>Store</span></a>
+      <nav class="nav">
+        <a href="index.html" class="nav__link">Каталог</a>
+        <a href="cart.html" class="cart-btn nav__link" aria-label="Корзина">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 6h15l-1.5 9h-12z"/>
+            <circle cx="9" cy="20" r="1.5"/>
+            <circle cx="18" cy="20" r="1.5"/>
+            <path d="M6 6L5 3H2"/>
+          </svg>
+          <span class="cart-badge" data-count="0">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container product-page-wrap">
+    <div id="product-loading" class="loading">
+      <div class="loading__spinner"></div>
+      <p>Загрузка товара...</p>
+    </div>
+    <div id="product-page"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 TechStore. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/product-images.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/product-page.js"></script>
+</body>
+</html>

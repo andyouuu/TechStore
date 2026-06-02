@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админ-панель — TechStore</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header header--admin">
+    <div class="container header__inner">
+      <span class="logo">Tech<span>Store</span> <span class="logo__badge">Admin</span></span>
+      <a href="index.html" class="nav__link">← На сайт</a>
+    </div>
+  </header>
+
+  <main class="container admin-layout">
+    <!-- Login -->
+    <div id="admin-login" class="admin-login" style="display:none">
+      <h1 class="admin-login__title">Админ-панель</h1>
+      <p class="admin-login__subtitle">Введите ключ доступа</p>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="admin-key">Ключ администратора</label>
+          <input type="password" id="admin-key" placeholder="admin123" required>
+        </div>
+        <button type="submit" class="btn btn--primary btn--lg" style="width:100%;margin-top:16px">
+          Войти
+        </button>
+      </form>
+    </div>
+
+    <!-- Panel -->
+    <div id="admin-panel" style="display:none">
+      <div class="page-header" style="padding-top:32px">
+        <h1 class="page-header__title">Управление товарами</h1>
+      </div>
+
+      <div class="admin-header">
+        <p style="color:var(--color-text-secondary)">Просмотр и редактирование каталога</p>
+        <div style="display:flex;gap:12px">
+          <button id="add-product-btn" class="btn btn--primary">+ Добавить товар</button>
+          <button id="logout-btn" class="btn btn--secondary">Выйти</button>
+        </div>
+      </div>
+
+      <div id="admin-loading" class="loading">
+        <div class="loading__spinner"></div>
+        <p>Загрузка...</p>
+      </div>
+      <div id="admin-error" class="error-message" style="display:none"></div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Фото</th>
+              <th>ID</th>
+              <th>Название</th>
+              <th>Цена</th>
+              <th>Категория</th>
+              <th>Остаток</th>
+              <th>Статус</th>
+              <th>Действия</th>
+            </tr>
+          </thead>
+          <tbody id="admin-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div id="product-modal" class="modal-overlay">
+    <div class="modal">
+      <h2 id="modal-title" class="modal__title">Товар</h2>
+      <form id="product-form">
+        <div class="checkout-form">
+          <div class="form-group">
+            <label>ID</label>
+            <input type="text" name="id" placeholder="Авто при создании">
+          </div>
+          <div class="form-group">
+            <label>Название *</label>
+            <input type="text" name="name" required>
+          </div>
+          <div class="form-group">
+            <label>Цена *</label>
+            <input type="number" name="price" min="0" required>
+          </div>
+          <div class="form-group">
+            <label>Описание</label>
+            <textarea name="description" rows="3" style="width:100%;padding:12px;border:1px solid var(--color-border);border-radius:8px;font-family:inherit"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Изображение</label>
+            <select id="image-preset" class="admin-image-select">
+              <option value="">— Выберите готовое фото —</option>
+              <option value="images/products/iphone.jpg">iPhone</option>
+              <option value="images/products/samsung.jpg">Samsung</option>
+              <option value="images/products/airpods.jpg">AirPods</option>
+              <option value="images/products/watch.jpg">Apple Watch</option>
+              <option value="images/products/macbook.jpg">MacBook</option>
+              <option value="images/products/ipad.jpg">iPad</option>
+            </select>
+            <input
+              type="text"
+              name="image"
+              id="product-image-input"
+              placeholder="images/products/iphone.jpg"
+            >
+            <span class="form-hint">Локальный путь от корня сайта или полная ссылка https://...</span>
+            <img id="image-preview" class="admin-image-preview" alt="Предпросмотр" hidden>
+          </div>
+          <div class="form-group">
+            <label>Категория</label>
+            <select name="category" class="admin-image-select">
+              <option value="Смартфоны">Смартфоны</option>
+              <option value="Ноутбуки">Ноутбуки</option>
+              <option value="Планшеты">Планшеты</option>
+              <option value="Наушники">Наушники</option>
+              <option value="Умные часы">Умные часы</option>
+              <option value="Аудио">Аудио</option>
+              <option value="Часы">Часы</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Остаток</label>
+            <input type="number" name="stock" min="0">
+          </div>
+          <div class="form-group" style="flex-direction:row;align-items:center;gap:8px">
+            <input type="checkbox" name="active" id="active-check" checked>
+            <label for="active-check" style="margin:0">Активен</label>
+          </div>
+        </div>
+        <div class="modal__actions">
+          <button type="button" id="modal-close" class="btn btn--secondary">Отмена</button>
+          <button type="submit" class="btn btn--primary">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 TechStore. Admin</p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/product-images.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
